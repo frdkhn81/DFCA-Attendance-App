@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123B63">
+<title>Direct Focus Community Aid (DFCA) - Attendance Pilot</title>
+<style>
+:root{--navy:#123B63;--blue:#1F6FB2;--green:#168447;--red:#C63D3D;--orange:#B66A00;--bg:#F3F7FB;--line:#D9E3EE;--muted:#697789}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#edf4fa,#fff);font-family:Segoe UI,Arial,sans-serif;color:#17212b}
+.wrap{max-width:570px;margin:auto;padding:15px}.top{background:linear-gradient(135deg,var(--navy),#2874aa);color:#fff;border-radius:22px;padding:22px;box-shadow:0 12px 28px #123b6324}.org{font-size:19px;font-weight:850}.title{font-size:26px;font-weight:900;margin-top:3px}.sub{font-size:12px;opacity:.85;margin-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 8px 22px #123b6310}h3{margin:0;font-size:17px}.small{font-size:12px;line-height:1.5;color:var(--muted)}
+label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:11px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+input,select{width:100%;padding:13px 12px;border:1px solid #cad7e4;border-radius:12px;background:#fff;font-size:15px}
+button{border:0;border-radius:13px;padding:14px 12px;font-size:15px;font-weight:850;cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}.full{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.blue{background:#e9f2f9;color:var(--navy)}.green{background:var(--green);color:#fff}.red{background:var(--red);color:#fff}.dark{background:var(--navy);color:#fff}.orange{background:#fff1d8;color:#744700}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.kv{background:#f7f9fc;border-radius:11px;padding:10px}.k{font-size:9px;color:var(--muted);font-weight:800}.v{font-size:13px;font-weight:750;margin-top:3px}
+.gpsrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#aaa;margin-right:7px}.ok{background:var(--green)}.bad{background:var(--red)}
+.banner{padding:12px;border-radius:12px;background:#eef6ff;color:#244b70;font-size:12px;margin-top:10px}.success{background:#eaf7ef;color:#16613a}.error{background:#fff0f0;color:#8c2525}.warn{background:#fff4df;color:#754900}
+.status{text-align:center;padding:15px;border-radius:14px;background:#f7f9fc;margin-top:12px}.state{font-size:18px;font-weight:900}.reason{font-size:12px;color:var(--muted);margin-top:4px}
+.hidden{display:none}.record{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.record:last-child{border:0}.badge{padding:4px 8px;border-radius:20px;font-size:10px;font-weight:850;background:#e7f6ed;color:#16613a}.amber{background:#fff2dc;color:#7a4700}
+.footer{text-align:center;font-size:11px;color:#8a96a4;padding:18px}.employeeBtn{text-align:left;width:100%;margin-top:8px;background:#f7f9fc;border:1px solid var(--line);color:#17212b}.employeeBtn:hover{background:#eef5fb}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="org">Direct Focus Community Aid (DFCA)</div>
+<div class="title">Attendance Pilot</div>
+<div class="sub">Fresh pilot • 4 employees • GPS verified IN / OUT</div>
+</div>
+
+<section id="login" class="card">
+<h3>Select Pilot Employee</h3>
+<div class="small" style="margin-top:5px">This is a completely fresh pilot. No old attendance records from the previous prototype are used.</div>
+<button class="employeeBtn" onclick="login('PILOT001')"><b>Zahid Shah</b><br><span class="small">Pilot Employee 001</span></button>
+<button class="employeeBtn" onclick="login('PILOT002')"><b>Shunid Ahmad Khanz</b><br><span class="small">Pilot Employee 002</span></button>
+<button class="employeeBtn" onclick="login('PILOT003')"><b>Minahel Burki</b><br><span class="small">Pilot Employee 003</span></button>
+<button class="employeeBtn" onclick="login('PILOT004')"><b>Roomana Waseem</b><br><span class="small">Pilot Employee 004</span></button>
+<div class="banner">For this pilot, simply tap the employee name. In the final system, employees will use their actual V25 Employee ID and password/PIN.</div>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<div class="gpsrow">
+<div><span id="dot" class="dot"></span><b id="gpsText">Location not checked</b></div>
+<button class="blue" onclick="getGPS()">Get My Location</button>
+</div>
+<div id="gpsDetails" class="small" style="margin-top:8px"></div>
+<div id="permissionHelp" class="banner warn hidden"><b>When your phone asks “Know your location?” choose Allow.</b><br>GPS permission is required for attendance.</div>
+</div>
+
+<div class="card">
+<h3>Employee Profile</h3>
+<div class="profile">
+<div class="kv"><div class="k">Pilot ID</div><div class="v" id="pId"></div></div>
+<div class="kv"><div class="k">Name</div><div class="v" id="pName"></div></div>
+<div class="kv"><div class="k">Designation</div><div class="v">Pilot Employee</div></div>
+<div class="kv"><div class="k">District</div><div class="v">D I Khan</div></div>
+<div class="kv"><div class="k">Union Council</div><div class="v">Office Pilot</div></div>
+<div class="kv"><div class="k">Base / Location</div><div class="v">D I Khan Office</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>1. Set / Verify Office GPS</h3>
+<div class="small" style="margin-top:5px">For this pilot, the first time you test at the actual D I Khan Office, capture that location as the temporary pilot office location. All four pilot employees will then use the same stored office coordinates on this device.</div>
+<div class="grid" style="margin-top:11px">
+<button class="orange" onclick="setOfficeGPS()">SET THIS GPS AS OFFICE</button>
+<button class="blue" onclick="getGPS()">REFRESH GPS</button>
+</div>
+<div id="officeStatus" class="banner">Pilot office GPS is not set yet.</div>
+</div>
+
+<div class="card">
+<div class="status">
+<div class="state" id="locationState">🔴 LOCATION REQUIRED</div>
+<div class="reason" id="locationReason">Get GPS and make sure the office location is set.</div>
+</div>
+<div class="grid" style="margin-top:11px">
+<button id="inBtn" class="green" onclick="attendance('IN')" disabled>🟢 CLOCK IN</button>
+<button id="outBtn" class="red" onclick="attendance('OUT')" disabled>🔴 CLOCK OUT</button>
+</div>
+<div id="action" class="banner">Clock IN and OUT activate only when GPS matches the pilot office.</div>
+</div>
+
+<div class="card">
+<h3>Today's Attendance — <span id="todayName"></span></h3>
+<div id="today" class="small" style="margin-top:8px">No attendance recorded today.</div>
+</div>
+
+<div class="card">
+<h3>Connection</h3>
+<div id="net" class="small" style="margin-top:8px"></div>
+<div class="banner">This pilot saves data on this phone only. The next phase will connect it to the online DFCA database so office management can see attendance from different employees/phones.</div>
+</div>
+
+<button class="blue full" style="margin-top:14px" onclick="logout()">Switch Pilot Employee</button>
+</section>
+<div class="footer">Direct Focus Community Aid (DFCA) • Fresh Attendance Pilot</div>
+</div>
+
+<script>
+const EMP={
+PILOT001:{name:"Zahid Shah"},PILOT002:{name:"Shunid Ahmad Khanz"},PILOT003:{name:"Minahel Burki"},PILOT004:{name:"Roomana Waseem"}};
+const KEY="dfca_fresh_pilot_v4"; let e=null,g=null;
+function data(){try{return JSON.parse(localStorage.getItem(KEY)||'{"office":null,"records":[]}')}catch(x){return{office:null,records:[]}}}
+function save(x){localStorage.setItem(KEY,JSON.stringify(x))}
+function today(){return new Date().toISOString().slice(0,10)}
+function dist(a,b,c,d){const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,q=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(q))}
+function login(id){e={id,...EMP[id]};document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");document.getElementById("pId").textContent=e.id;document.getElementById("pName").textContent=e.name;document.getElementById("todayName").textContent=e.name;renderOffice();render();net();getGPS()}
+function getGPS(){
+document.getElementById("permissionHelp").classList.add("hidden");
+if(!navigator.geolocation){gpsFail("This phone/browser does not support GPS.");return}
+document.getElementById("gpsText").textContent="Requesting location permission…";
+navigator.geolocation.getCurrentPosition(p=>{g={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};document.getElementById("dot").className="dot ok";document.getElementById("gpsText").textContent="Location received ✓";document.getElementById("gpsDetails").textContent="Latitude "+g.lat.toFixed(6)+" • Longitude "+g.lon.toFixed(6)+" • Accuracy ±"+Math.round(g.acc)+" m";check();render()},err=>{g=null;document.getElementById("dot").className="dot bad";document.getElementById("gpsText").textContent="Location not available";let s="Turn on Location/GPS and choose Allow.";if(err.code===1)s="Location permission denied. Allow location for this browser/app and try again.";if(err.code===2)s="Phone could not determine location. Turn on GPS/Location and try again.";if(err.code===3)s="GPS request timed out. Try again.";document.getElementById("gpsDetails").textContent=s;document.getElementById("permissionHelp").classList.remove("hidden");check()}, {enableHighAccuracy:true,timeout:20000,maximumAge:0})
+}
+function gpsFail(s){g=null;document.getElementById("gpsText").textContent="Location not available";document.getElementById("gpsDetails").textContent=s;document.getElementById("permissionHelp").classList.remove("hidden");check()}
+function setOfficeGPS(){if(!g)return fail("First tap Get My Location and allow GPS.");const d=data();d.office={lat:g.lat,lon:g.lon,radius:150};save(d);renderOffice();check();document.getElementById("action").textContent="Pilot office GPS saved on this phone ✓";document.getElementById("action").className="banner success"}
+function renderOffice(){const o=data().office;document.getElementById("officeStatus").textContent=o?"Office GPS saved ✓ • Radius "+o.radius+" m • "+o.lat.toFixed(6)+", "+o.lon.toFixed(6):"Pilot office GPS is not set yet."}
+function check(){const o=data().office;if(!g){document.getElementById("locationState").textContent="🔴 LOCATION REQUIRED";document.getElementById("locationReason").textContent="Tap Get My Location and choose Allow.";document.getElementById("inBtn").disabled=true;document.getElementById("outBtn").disabled=true;return}if(!o){document.getElementById("locationState").textContent="🟠 OFFICE GPS NOT SET";document.getElementById("locationReason").textContent="At the D I Khan Office, tap SET THIS GPS AS OFFICE once for this pilot.";document.getElementById("inBtn").disabled=true;document.getElementById("outBtn").disabled=true;return}const d=dist(g.lat,g.lon,o.lat,o.lon),ok=d<=o.radius;document.getElementById("locationState").textContent=ok?"🟢 LOCATION VERIFIED":"🔴 LOCATION NOT VERIFIED";document.getElementById("locationReason").textContent=ok?"Inside pilot office radius • approx. "+Math.round(d)+" m away":"Outside pilot office radius • approx. "+Math.round(d)+" m away";const rec=data().records.filter(x=>x.id===e.id&&x.date===today()),last=rec.at(-1)?.type;document.getElementById("inBtn").disabled=!ok||last==="IN";document.getElementById("outBtn").disabled=!ok||last!=="IN"}
+function attendance(type){const o=data().office;if(!g)return fail("Attendance rejected: GPS is required.");if(!o)return fail("Attendance rejected: pilot office GPS has not been set.");const d=dist(g.lat,g.lon,o.lat,o.lon);if(d>o.radius)return fail("Attendance rejected: GPS is outside the D I Khan Office radius.");const x=data(),rec=x.records.filter(z=>z.id===e.id&&z.date===today()),last=rec.at(-1)?.type;if(type==="IN"&&last==="IN")return fail("Clock IN already recorded today.");if(type==="OUT"&&last!=="IN")return fail("Clock OUT requires a valid Clock IN first.");x.records.push({id:e.id,name:e.name,type,date:today(),time:new Date().toISOString(),lat:g.lat,lon:g.lon,accuracy:g.acc,distance:Math.round(d)});save(x);document.getElementById("action").textContent=type==="IN"?"CLOCK IN accepted ✓ GPS verified and saved.":"CLOCK OUT accepted ✓ GPS verified and saved.";document.getElementById("action").className="banner success";render();check()}
+function fail(s){document.getElementById("action").textContent=s;document.getElementById("action").className="banner error"}
+function render(){if(!e)return;const rec=data().records.filter(x=>x.id===e.id&&x.date===today());document.getElementById("today").innerHTML=rec.length?rec.map(x=>'<div class="record"><div><b>'+(x.type==="IN"?"🟢":"🔴")+" "+x.type+'</b><div class="small">'+new Date(x.time).toLocaleString()+' • GPS distance '+x.distance+' m</div></div><span class="badge">GPS ✓</span></div>').join(""):"No attendance recorded today."}
+function net(){document.getElementById("net").textContent=navigator.onLine?"🟢 Internet connection available":"🟠 Offline mode — this pilot stores the test record on the phone."}
+function logout(){e=null;g=null;document.getElementById("app").classList.add("hidden");document.getElementById("login").classList.remove("hidden")}
+window.addEventListener("online",net);window.addEventListener("offline",net);
+</script>
+</body>
+</html>
